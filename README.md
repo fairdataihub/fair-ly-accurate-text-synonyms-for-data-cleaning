@@ -32,6 +32,7 @@ pip install fair-ly-accurate                 # core (cleaners, ROR index, I/O, V
 pip install "fair-ly-accurate[cluster]"      # + embeddings & HDBSCAN (semantic clustering)
 pip install "fair-ly-accurate[geo]"          # + geopy (place geocoding)
 pip install "fair-ly-accurate[ror]"          # + requests (faster ROR dump auto-download)
+pip install "fair-ly-accurate[graph]"        # + networkx & python-louvain (co-occurrence strategy)
 pip install "fair-ly-accurate[all]"          # everything
 ```
 

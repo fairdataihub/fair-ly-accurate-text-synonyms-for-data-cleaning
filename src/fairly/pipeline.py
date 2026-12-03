@@ -74,7 +74,8 @@ class Normalizer:
         ``resolve`` is a place resolver (for geocode fields); ``emb`` optionally
         supplies precomputed embeddings aligned to the cleaned term list.
         ``place_words`` and ``generic_words`` override the identity guard's word sets
-        (by default the RorIndex's ``place_words`` and ``generic_words``)."""
+        (by default the RorIndex's ``place_words`` and ``generic_words``).
+        ``docs`` is the list of document texts the terms come from (for cooccur fields)."""
         counts = self.clean_counts(raw_counts)
 
         if self.cfg.strategy == "controlled":

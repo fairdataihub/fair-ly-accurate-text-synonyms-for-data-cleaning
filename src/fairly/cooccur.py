@@ -71,7 +71,7 @@ def _louvain(n: int, edges) -> List[List[int]]:
         raise ImportError(
             "The cooccur strategy needs the optional graph dependencies "
             "networkx and python-louvain. Install them with "
-            "pip install 'fairly-synonyms[graph]'."
+            "pip install 'fair-ly-accurate[graph]'."
         ) from exc
     G = nx.Graph()
     G.add_nodes_from(range(n))
