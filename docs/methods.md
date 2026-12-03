@@ -33,6 +33,8 @@ TIER 1  DETERMINISTIC CLEANING (per value, before any embedding)
 TIER 2  GROUPING (per field)
         semantic:  embed -> HDBSCAN -> canonical, with holdout + optional authority split
         geocode:   resolve -> group by (country, city) -> "City, Country"
+        controlled: fold -> resolve against a fixed vocabulary -> canonical id
+        cooccur:   TF-IDF document profiles -> Louvain communities, and/or lexicon merge
         => SynonymMap { variant -> canonical }
 ```
 

@@ -12,6 +12,7 @@ failure mode:
 | Strategy | What it does | Guards against |
 |---|---|---|
 | **Synonym-lustre** | embed distinct values (`gte-large`) → cluster (HDBSCAN) → map each cluster to its most-frequent member | spelling/format/punctuation variants |
+| **Co-occurrence** | for terms that synonym-lustre under-merges, link terms that appear in the same documents (TF-IDF profiles, Louvain communities) and/or merge terms that share a group in a synonym lexicon (`strategy="cooccur"`, needs the `graph` extra) | an acronym and its expansion staying two values |
 | **Abbreviation holdout** | keep acronyms and `< 4`-char tokens *out* of clustering | `ZHAW → Z`, `LUH → HU` over-merges |
 | **ROR authority split** | split a cluster that spans two real institutions using a local ROR dump | `University of Washington` vs `Washington University` |
 | **Identity guard** | never map a variant to a canonical that drops or adds an identifying word, swaps a place name or number, or leaves only generic words (stopwords, address words, abbreviations and dropped place names don't count) | `Library & Researcher Information Services -> Library`, `Hockaday School -> Hotchkiss School`, `Ohio State -> Iowa State`, `Columbia University -> University` |

@@ -12,8 +12,14 @@ class FieldConfig:
     """How to normalize one metadata field.
 
     strategy   "semantic" (embed + HDBSCAN synonym-lustre), "geocode" (place lookup +
-               group by City, Country), or "controlled" (fold to a fixed vocabulary of
-               canonical ids -- for license/rights, country codes, resource types).
+               group by City, Country), "controlled" (fold to a fixed vocabulary of
+               canonical ids -- for license/rights, country codes, resource types), or
+               "cooccur" (link terms whose TF-IDF document profiles are similar and take
+               the Louvain communities, and/or merge terms that share a ``lexicon`` group).
+               "controlled" requires ``vocab``. "geocode" requires a ``resolve`` function
+               passed to ``Normalizer.build``. "cooccur" uses ``docs`` passed to
+               ``Normalizer.build`` and/or ``lexicon``; with neither it merges nothing.
+               The document graph needs scikit-learn and the ``graph`` extra.
     eps        HDBSCAN ``cluster_selection_epsilon`` (semantic only). Larger =
                more aggressive merging. Tune with :mod:`fairly.validate`.
     holdout    hold acronyms / short tokens out of clustering (semantic only).
@@ -22,6 +28,13 @@ class FieldConfig:
                identifying word (:mod:`fairly.identity`). On for organization fields.
     cleaner    a :class:`fairly.cleaners.Cleaner` run before clustering; values it
                drops are replaced with ``fallback`` (or removed if ``fallback`` is None).
+    threshold  cosine between two terms' document profiles above which they are
+               linked (cooccur only).
+    top_k      keep only each term's ``top_k`` strongest links; 0 = no limit (cooccur
+               only). Set it for a large vocabulary.
+    lexicon    synonym groups (a list of lists of terms), or a path to a pickle of
+               one (cooccur only).
+    vocab      a :class:`fairly.controlled.ControlledVocabulary` (controlled only).
     """
 
     name: str
