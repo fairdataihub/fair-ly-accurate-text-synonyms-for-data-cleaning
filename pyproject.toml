@@ -38,11 +38,19 @@ geo = [
 ror = [
   "requests>=2.25",
 ]
+# Louvain communities for the co-occurrence strategy (strategy="cooccur"). Its
+# document graph also needs scikit-learn (the cluster extra).
+graph = [
+  "networkx>=3",
+  "python-louvain>=0.16",
+]
 all = [
   "scikit-learn>=1.3",
   "sentence-transformers>=2.2",
   "geopy>=2.3",
   "requests>=2.25",
+  "networkx>=3",
+  "python-louvain>=0.16",
 ]
 dev = [
   "pytest>=7",
