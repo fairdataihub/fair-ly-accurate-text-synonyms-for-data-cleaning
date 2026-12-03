@@ -72,6 +72,24 @@ def test_inconclusive_when_only_one_group():
     assert "one true group" in res["reason"]
 
 
+@pytest.mark.parametrize("terms, labels, angles", [
+    (["a"], ["A"], (0,)),
+    (["a", "b"], ["A", "B"], (0, 90)),
+    (["a1", "a2"], ["A", "A"], (0, 10)),
+], ids=["one_term", "nothing_to_merge", "one_group"])
+def test_format_report_for_an_inconclusive_result(terms, labels, angles):
+    # An inconclusive result carries only a reason: no margin, no pairs, no
+    # counts. The report has to be the one-line verdict with that reason, not a
+    # KeyError on the fields a conclusive result would have.
+    res = analyse(terms, labels, _unit(*angles))
+    assert res["separable"] is None
+    assert format_report(res) == f"preflight: inconclusive ({res['reason']})"
+    # The CLI always passes a field name; that must not break the verdict.
+    rep = format_report(res, field="funderName")
+    assert "inconclusive" in rep and res["reason"] in rep
+    assert "SEPARABLE" not in rep
+
+
 def test_thin_margin_is_flagged_even_though_separable():
     # Within 10 degrees, between 12 degrees: technically separable, barely.
     emb = _unit(0, 10, 22, 30)

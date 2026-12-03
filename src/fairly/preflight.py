@@ -8,9 +8,9 @@ how it is tuned, so you need an authority or a controlled vocabulary?
 That question has a closed-form answer and it costs one embedding pass.
 
 A single distance threshold can satisfy a gold set only if every pair that must
-merge is closer than every pair that must not. Concretely, with `within` the
-largest distance inside any true group and `between` the smallest distance across
-two different groups, a workable eps exists exactly when
+merge is closer than every pair that must not. Concretely, with `within` as the
+largest distance inside any true group and `between` as the smallest distance
+across two different groups, a workable eps exists exactly when
 
     within < between
 

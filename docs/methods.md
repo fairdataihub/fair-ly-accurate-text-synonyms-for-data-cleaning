@@ -260,9 +260,9 @@ vocabulary?
 
 That has a closed-form answer and costs one embedding pass. A single distance
 threshold can satisfy a gold set only if every pair that *must merge* is closer
-than every pair that *must not*. With `within` the largest distance inside any
-true group and `between` the smallest distance across two groups, a workable eps
-exists exactly when `within < between`.
+than every pair that *must not*. With `within` as the largest distance inside
+any true group and `between` as the smallest distance across two groups, a
+workable eps exists exactly when `within < between`.
 
 ```bash
 fairly preflight --gold funder_gold.tsv --preset funderName
