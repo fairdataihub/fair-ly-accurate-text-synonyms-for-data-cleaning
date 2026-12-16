@@ -5,6 +5,25 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.9.0] - 2026-12-16
+
+### Added
+- **`fairly.people`: creator name checks**, moved here from poster-repo-to-json so
+  that it and envision-discovery share one copy.
+  - `creator_name_is_junk(name)` flags names that are not a real author:
+    placeholders, template text ("Lastname, Firstname"), URLs, emails, ORCID
+    strings, work-package labels, "et al", and bare initials.
+  - `split_name_affiliation(name)` splits "Jane Doe - University of X" into the
+    name and the affiliation that bled into it.
+  - `same_author(a, b)` tells when two name forms are one person (initials,
+    accents, middle initials, family/given order), conservatively.
+  - `is_placeholder`, `fold_name` and `family_given` are the helpers they use.
+- **`fairly.subjects`: keyword helpers**, also moved from poster-repo-to-json.
+  - `split_subject(value)` splits a lumped keyword string on top-level commas,
+    semicolons and runs of spaces. The split is bracket-aware, so taxonomy terms
+    and normal phrases stay whole.
+  - `subject_key(value)` is the dedup key (case and spacing aside).
+
 ## [0.8.0] - 2026-12-16
 
 ### Added
