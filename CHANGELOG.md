@@ -5,6 +5,36 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.8.0] - 2026-12-16
+
+### Added
+- **`fairly.licenses` is now the one copy of the license policy** shared by
+  poster-repo-to-json, poster2json and envision-discovery.
+  - `license_info(id)` gives the display name and URL for every known id (all
+    Creative Commons versions 1.0 to 4.0, CC0, the common software licenses, the
+    rightsstatements.org statements and Zenodo's `other-*` categories).
+  - `rights_entry(value)` builds a clean DataCite rights entry (`rights`,
+    `rightsUri`, `rightsIdentifier`, `rightsIdentifierScheme: SPDX`, `schemeUri`).
+  - `normalize_rights_entry` and `normalize_rights_list` clean a whole `rightsList`:
+    recognized licenses become clean entries, the deposit's own license URL and
+    `lang` are kept, repeats of one license are dropped, and junk that is not a
+    license (placeholders such as "No license available", non-license URLs, emails,
+    funding text) is removed. Unrecognized license text is kept as it is.
+  - `is_rights_junk(text, extra_patterns=())` for that junk test on its own.
+  - `license_from_uri` reads spdx.org and opensource.org URLs as well as
+    creativecommons.org ones.
+- `normalize` now also reads license URLs, a license id in parentheses ("Attribution
+  4.0 International (CC BY 4.0)"), whole sentences ("This work is licensed under a
+  Creative Commons ... License"), German Creative Commons names ("Namensnennung"),
+  the GNU long names, and a one-letter typo when only one license is that close and
+  the version digits match.
+
+### Changed
+- `classify` never allows an entry whose text says no-derivatives, whatever it
+  resolved to, and accepts `rightsName` / `rightsURI` keys (the AI-READI spelling).
+- `ALLOWED` and `BLOCKED` now list every Creative Commons version (1.0 to 4.0) for
+  each license kind.
+
 ## [0.7.0] - 2026-11-08
 
 ### Added

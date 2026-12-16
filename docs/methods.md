@@ -374,6 +374,13 @@ LICENSES.normalize("CC BY 4.0")     # -> "CC-BY-4.0"
 classify("cc-by")                    # -> "allowed"
 classify("CC-BY-NC-ND-4.0")          # -> "blocked"
 
+from fairly.licenses import normalize_rights_list
+normalize_rights_list(["cc-by-4.0", "No license available"])
+# -> [{"rights": "Creative Commons Attribution 4.0 International",
+#      "rightsUri": "https://creativecommons.org/licenses/by/4.0/",
+#      "rightsIdentifier": "CC-BY-4.0", "rightsIdentifierScheme": "SPDX",
+#      "schemeUri": "https://spdx.org/licenses/"}]
+
 from fairly import ControlledVocabulary   # roll your own (country codes, units, ...)
 cc = ControlledVocabulary(["US", "GB", "DE"], aliases={"USA": "US", "United States": "US"})
 cc.normalize("u.s.a.")               # -> "US"
